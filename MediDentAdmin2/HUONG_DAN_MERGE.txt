@@ -1,0 +1,13 @@
+Chạy MediDent trong Eclipse (Java 17)
+1. Giải nén. Chọn File > Import > Maven > Existing Maven Projects và chọn thư mục chứa pom.xml.
+2. Với CSDL demo mới, mở SQLData/MediDent_SQL2012_28Bang_FullDemo.sql trong SSMS và chạy trên SQL Server.
+   Dùng bộ SQL trong gói này. Bảng BacSi của bản này có khóa MaBS. Không chạy bộ khởi tạo demo lên dữ liệu thật.
+3. Kiểm tra máy chủ, cổng và tài khoản kết nối trong src/main/java/ConnectDB/ConnectDB.java.
+4. Chạy UI.DangNhap.DangNhap bằng Run As > Java Application.
+   Ba vai trò đăng nhập là Quản trị viên, Quản lý phòng khám và Lễ tân.
+5. Để tạo JAR, mở terminal tại thư mục chứa pom.xml và chạy mvn clean package,
+   sau đó chạy java -jar target/MediDent.jar. Lần đầu Maven cần tải các thư viện.
+
+Tài khoản đăng nhập mẫu được ghi trong script FullDemo. Quản trị viên quản lý tài khoản
+và phân quyền. Lễ tân có thể tạo lịch hẹn với bác sĩ, cấp phiếu khám và thu tiền.
+Quản lý theo dõi lịch, nhân viên, dịch vụ, hóa đơn và báo cáo theo quyền đã cấp.
